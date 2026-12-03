@@ -54,13 +54,11 @@ public class Project {
             while (!successfulLogin && !canceledLogin) {
                 System.out.println("Enter your username:");
                 String username = scanner.next();
-                System.out.println("Enter your email:");
-                String email = scanner.next();
                 System.out.println("Enter your password:");
                 String password = scanner.next();
 
                
-                result = UserAPI.getUserAccount(username,email,password);
+                result = UserAPI.getUserAccount(username,password);
 
                 if (result != null) {
                     successfulLogin = true;
@@ -68,7 +66,7 @@ public class Project {
 
                 } else {
                     outputSpacing();
-                    System.out.println("Invalid username, email, or password.");
+                    System.out.println("Invalid username or password.");
                     System.out.println("Type [1] to try again.");
                     System.out.println("Type [2] to cancel.");
                     
@@ -181,7 +179,7 @@ public class Project {
             loginMain();
         } else if (choice == 3) {
             System.out.println("Logging in with Guest account...");
-            User result = UserAPI.getUserAccount("Guest","guest@example.com","12345");
+            User result = UserAPI.getUserAccount("Guest","12345");
             System.out.println("You have successfully logged in.");
             Profile.main(result);
         } else if (choice == 4) {
