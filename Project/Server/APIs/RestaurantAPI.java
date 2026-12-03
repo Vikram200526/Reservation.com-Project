@@ -25,7 +25,6 @@ public class RestaurantAPI {
 
 
    // Ensure DatabaseAPI uses the exact same absolute path as the initializer
-    // This automatically generates the correct, native Windows path with proper backslashes
     private static final String DB_PATH = new File("reservation_com.db").getAbsolutePath();
     private static final String URL = "jdbc:sqlite:" + DB_PATH;
 
@@ -90,7 +89,6 @@ public class RestaurantAPI {
     public static List<Restaurant> GetRestaurantsbyFilter(String SearchName, String FilterType, String FilterValue) {
         List<Restaurant> restaurants = new ArrayList<>();
         
-        // Base SQL builder with WHERE 1=1 to safely chain optional conditions
         StringBuilder sql = new StringBuilder("SELECT DISTINCT r.* FROM Restaurants r");
         
         boolean isCategoryFilter = "Food Category".equals(FilterType);
@@ -99,7 +97,6 @@ public class RestaurantAPI {
             sql.append(" JOIN FoodCategories fc ON rc.food_category_id = fc.food_category_id");
         }
         
-        sql.append(" WHERE 1=1");
         
         // Check if a search name was provided
         boolean hasSearch = (SearchName != null && !SearchName.trim().isEmpty());

@@ -27,7 +27,7 @@ public class ReservationAPI {
         String insertReservationQuery = "INSERT INTO Reservations (user_id, restaurant_id, time_slot_id, status) VALUES (?, ?, ?, ?);";
 
         try (Connection conn = DriverManager.getConnection(URL)) {
-            // Disable auto-commit to handle transactions safely
+            // only commit if all steps succeed
             conn.setAutoCommit(false);
 
             // Step 1: Check if User is valid
@@ -75,7 +75,7 @@ public class ReservationAPI {
                 pstmt.executeUpdate();
             }
 
-            // Commit transaction if all steps succeed
+            // Commit if all steps succeed
             conn.commit();
             return "Success: Reservation successfully created and confirmed!";
 
@@ -150,13 +150,13 @@ public class ReservationAPI {
         String updateTimeSlotQuery = "UPDATE TimeSlots SET table_count = table_count + 1 WHERE time_slot_id = ?;";
 
         try (Connection conn = DriverManager.getConnection(URL)) {
-            // Disable auto-commit for transaction safety
+            // Only commit if all steps succeed
             conn.setAutoCommit(false);
 
             int timeSlotId = -1;
             String currentStatus = "";
 
-            // Step 1: Validate reservation existence and get its details
+            // Step 1: Check if reservation exists and fetch its information
             try (PreparedStatement pstmt = conn.prepareStatement(selectQuery)) {
                 pstmt.setInt(1, reservationId);
                 try (ResultSet rs = pstmt.executeQuery()) {
@@ -186,7 +186,7 @@ public class ReservationAPI {
                 pstmt.executeUpdate();
             }
 
-            // Commit transaction if all steps succeed
+            // Commit if all steps succeed
             conn.commit();
             return "Success: Your Reservation has been cancelled!";
 
