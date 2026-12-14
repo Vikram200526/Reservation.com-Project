@@ -84,7 +84,13 @@ public class Search {
                         i++;
                     }
                     println("Choose a Filter [1 - " + filters.size() + "]");
-                    String filterType = filters.get(Integer.parseInt(System.console().readLine()) - 1);
+                    int filterChoice = Integer.parseInt(System.console().readLine());
+                    String filterType = "";
+                    if (filterChoice < 1 || filterChoice > filters.size()) {
+                        filterType = "None";
+                    } else {
+                        filterType = filters.get(filterChoice - 1);
+                    }
                     String filterValue = "";
                     switch (filterType) {
                         case "Above Rating":

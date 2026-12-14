@@ -95,6 +95,7 @@ public class Profile {
                     break;
             }
         }
+        scanner.close();
     }
     
     public static void main(User user) {

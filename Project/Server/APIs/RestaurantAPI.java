@@ -97,6 +97,7 @@ public class RestaurantAPI {
             sql.append(" JOIN FoodCategories fc ON rc.food_category_id = fc.food_category_id");
         }
         
+        sql.append(" WHERE 1=1"); // fixes strange issue
         
         // Check if a search name was provided
         boolean hasSearch = (SearchName != null && !SearchName.trim().isEmpty());

@@ -1,6 +1,5 @@
 package Project.Server.TerminalUI;
 
-import java.io.File;
 import java.sql.SQLException;
 import java.util.List;
 import java.util.Scanner;
@@ -10,7 +9,6 @@ import Project.Server.Classes.Restaurant;
 import Project.Server.APIs.RestaurantAPI;
 import Project.Server.APIs.UserAPI;
 import Project.Server.Classes.User;
-import Project.Server.TerminalUI.Profile;
 
 
 public class Project {
@@ -190,6 +188,8 @@ public class Project {
             System.out.println("Exiting the application. Goodbye!");
             System.exit(0);
         }
+
+        scanner.close();
     }
     public static void main(String[] args) throws SQLException {
         System.out.println("Initializing database...");

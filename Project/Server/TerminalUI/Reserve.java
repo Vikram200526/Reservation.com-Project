@@ -5,7 +5,6 @@ import Project.Server.APIs.RestaurantAPI;
 import Project.Server.APIs.ReservationAPI;
 import Project.Server.Classes.Restaurant;
 import Project.Server.Classes.TimeSlot;
-import java.util.List;
 import java.util.ArrayList;
 import java.util.Scanner;
 import java.util.Map;
@@ -135,6 +134,7 @@ public class Reserve {
             } else {
                 println("Invalid choice. Please enter 0 or 1.");
             }
+            scanner.close();
         }
     }
 
